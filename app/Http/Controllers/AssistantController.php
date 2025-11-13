@@ -29,8 +29,28 @@ class AssistantController extends Controller
 
     public function books()
     {
+        $popularBooks = Book::where('available', '>', 0)
+            ->latest()
+            ->take(8)
+            ->get();
+            
+        $popularEbooks = \App\Models\Ebook::latest()
+            ->take(8)
+            ->get();
+            
+        return view('assistant.books', compact('popularBooks', 'popularEbooks'));
+    }
+
+    public function allBooks()
+    {
         $books = Book::paginate(12);
-        return view('assistant.books', compact('books'));
+        return view('assistant.all_book', compact('books'));
+    }
+
+    public function allEbooks()
+    {
+        $ebooks = \App\Models\Ebook::paginate(12);
+        return view('assistant.all_ebooks', compact('ebooks'));
     }
 
     public function borrowReturn()

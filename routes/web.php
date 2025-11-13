@@ -56,6 +56,8 @@ Route::middleware(['auth', 'role:faculty'])->prefix('faculty')->name('faculty.')
 Route::middleware(['auth', 'role:head'])->prefix('head')->name('head.')->group(function () {
     Route::get('/dashboard', [HeadController::class, 'dashboard'])->name('dashboard');
     Route::get('/books', [HeadController::class, 'books'])->name('books');
+    Route::get('/all-books', [HeadController::class, 'allBooks'])->name('allBooks');
+    Route::get('/all-ebooks', [HeadController::class, 'allEbooks'])->name('allEbooks');
     Route::get('/borrow-return', [HeadController::class, 'borrowReturn'])->name('borrowReturn');
     Route::get('/reservation', [HeadController::class, 'reservation'])->name('reservation');
     Route::get('/reports', [HeadController::class, 'reports'])->name('reports');
@@ -67,6 +69,8 @@ Route::middleware(['auth', 'role:head'])->prefix('head')->name('head.')->group(f
 Route::middleware(['auth', 'role:assistant'])->prefix('assistant')->name('assistant.')->group(function () {
     Route::get('/dashboard', [AssistantController::class, 'dashboard'])->name('dashboard');
     Route::get('/books', [AssistantController::class, 'books'])->name('books');
+    Route::get('/all-books', [AssistantController::class, 'allBooks'])->name('allBooks');
+    Route::get('/all-ebooks', [AssistantController::class, 'allEbooks'])->name('allEbooks');
     Route::get('/borrow-return', [AssistantController::class, 'borrowReturn'])->name('borrowReturn');
     Route::get('/reservation', [AssistantController::class, 'reservation'])->name('reservation');
     Route::get('/manage-books', [AssistantController::class, 'manageBooks'])->name('manageBooks');

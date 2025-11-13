@@ -40,8 +40,28 @@ class FacultyController extends Controller
 
     public function books()
     {
+        $popularBooks = Book::where('available', '>', 0)
+            ->latest()
+            ->take(8)
+            ->get();
+            
+        $popularEbooks = Ebook::latest()
+            ->take(8)
+            ->get();
+            
+        return view('faculty.books', compact('popularBooks', 'popularEbooks'));
+    }
+
+    public function allBooks()
+    {
         $books = Book::where('available', '>', 0)->paginate(12);
-        return view('faculty.books', compact('books'));
+        return view('faculty.all_book', compact('books'));
+    }
+
+    public function allEbooks()
+    {
+        $ebooks = Ebook::paginate(12);
+        return view('faculty.all_ebooks', compact('ebooks'));
     }
 
     public function myBorrowedBooks()
