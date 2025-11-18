@@ -60,7 +60,6 @@
             @endforelse
         </div>
     </section>
-
     <section>
         <div class="section-header d-flex flex-wrap justify-content-between align-items-center mb-3">
             <h5 class="mb-2 mb-md-0">Most Popular E-Books</h5>

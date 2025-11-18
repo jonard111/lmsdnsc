@@ -6,25 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('role')->default('student')->after('email');
             $table->string('firstName')->nullable()->after('name');
             $table->string('lastName')->nullable()->after('firstName');
+            $table->string('role')->default('student')->after('password');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['role', 'firstName', 'lastName']);
+            $table->dropColumn(['firstName', 'lastName', 'role']);
         });
     }
 };
+
+

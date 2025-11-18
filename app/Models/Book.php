@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Book extends Model
 {
@@ -16,6 +17,8 @@ class Book extends Model
         'quantity',
         'available',
         'category',
+        'category_id',
+        'borrow_count',
         'publication_year',
         'publisher',
     ];
@@ -28,5 +31,10 @@ class Book extends Model
     public function reservations(): HasMany
     {
         return $this->hasMany(Reservation::class);
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
     }
 }

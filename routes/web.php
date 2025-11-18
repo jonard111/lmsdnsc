@@ -57,6 +57,11 @@ Route::middleware(['auth', 'role:head'])->prefix('head')->name('head.')->group(f
     Route::get('/dashboard', [HeadController::class, 'dashboard'])->name('dashboard');
     Route::get('/books', [HeadController::class, 'books'])->name('books');
     Route::get('/all-books', [HeadController::class, 'allBooks'])->name('allBooks');
+    Route::post('/all-books', [HeadController::class, 'storeBook'])->name('storeBook');
+    Route::get('/books/{id}/edit', [HeadController::class, 'editBook'])->name('editBook');
+    Route::put('/books/{id}', [HeadController::class, 'updateBook'])->name('updateBook');
+    Route::delete('/books/{id}', [HeadController::class, 'deleteBook'])->name('deleteBook');
+    Route::post('/categories', [HeadController::class, 'storeCategory'])->name('storeCategory');
     Route::get('/all-ebooks', [HeadController::class, 'allEbooks'])->name('allEbooks');
     Route::get('/borrow-return', [HeadController::class, 'borrowReturn'])->name('borrowReturn');
     Route::get('/reservation', [HeadController::class, 'reservation'])->name('reservation');

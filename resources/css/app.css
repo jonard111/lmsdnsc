@@ -1,11 +1,20 @@
-@import 'tailwindcss';
+/* Bootstrap CSS is imported via JavaScript */
+/* Custom CSS for Laravel + Vue.js + Bootstrap */
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+/* Note: Custom CSS files (book.css, design.css, style.css) are loaded via CDN in layout */
+/* They are located in public/css/ and loaded directly in Blade templates */
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Vue.js component styles */
+[v-cloak] {
+    display: none;
+}
+
+/* Custom app styles */
+body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Ensure Bootstrap and Vue work together */
+.vue-component {
+    margin: 1rem 0;
 }

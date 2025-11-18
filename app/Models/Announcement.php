@@ -11,8 +11,10 @@ class Announcement extends Model
         'title',
         'content',
         'type',
+        'audience',
         'user_id',
         'is_active',
+        'schedule',
     ];
 
     public function user(): BelongsTo
